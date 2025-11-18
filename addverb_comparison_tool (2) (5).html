@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Addverb - Robot Comparison Tool</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8f9fa;
+            color: #333;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+            padding: 1rem 2rem;
+            box-shadow: 0 4px 12px rgba(220, 38, 38, 0.2);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            color: white;
+            font-size: 2rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .page-title {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .page-title h1 {
+            font-size: 2.5rem;
+            color: #dc2626;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .page-title p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .category-selector {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .category-label {
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #333;
+            font-size: 1rem;
+        }
+
+        .category-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .category-btn {
+            padding: 0.75rem 1.2rem;
+            border: 2px solid #e5e7eb;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .category-btn.active {
+            background: #dc2626;
+            border-color: #dc2626;
+            color: white;
+        }
+
+        .category-btn:hover:not(.active) {
+            border-color: #dc2626;
+            color: #dc2626;
+        }
+
+        .comparison-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .add-robot-section {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .add-robot-btn {
+            background: #1f2937;
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .add-robot-btn:hover {
+            background: #374151;
+            transform: translateY(-2px);
+        }
+
+        .robot-showcase {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 3rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .robot-card {
+            background: linear-gradient(145deg, #f8f9fa, #e9ecef);
+            padding: 2rem;
+            border-radius: 16px;
+            text-align: center;
+            min-width: 280px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        .robot-card.addverb {
+            background: linear-gradient(145deg, #fef2f2, #fee2e2);
+            border: 2px solid #dc2626;
+            box-shadow: 0 0 30px rgba(220, 38, 38, 0.3);
+        }
+
+        .robot-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .robot-image {
+            width: 200px;
+            height: 150px;
+            margin: 0 auto 1rem;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .robot-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .robot-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .vs-divider {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #dc2626;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            background: white;
+            border: 3px solid #dc2626;
+            border-radius: 50%;
+        }
+
+        .competitor-suggestions {
+            margin-top: 2rem;
+        }
+
+        .suggestions-label {
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .suggestion-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .suggestion-btn {
+            padding: 0.75rem 1.5rem;
+            background: #f3f4f6;
+            border: 2px solid transparent;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            color: #374151;
+        }
+
+        .suggestion-btn.selected {
+            background: #dc2626;
+            color: white;
+            border-color: #dc2626;
+        }
+
+        .suggestion-btn:hover:not(.selected) {
+            background: #e5e7eb;
+            transform: translateY(-2px);
+        }
+
+        .comparison-table {
+            margin-top: 2rem;
+        }
+
+        .table-container {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+            position: relative;
+        }
+
+        th {
+            background: #1f2937;
+            color: white;
+            font-weight: 600;
+        }
+
+        .addverb-header {
+            background: linear-gradient(135deg, #dc2626, #b91c1c) !important;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .addverb-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .addverb-cell {
+            background: linear-gradient(145deg, #fef2f2, #fee2e2) !important;
+            font-weight: 600;
+            color: #dc2626;
+            border-left: 4px solid #dc2626;
+            position: relative;
+        }
+
+        .addverb-cell::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(220, 38, 38, 0.1), transparent);
+            animation: glow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        .addverb-cell:hover {
+            background: linear-gradient(145deg, #fecaca, #fca5a5) !important;
+        }
+
+        .advantage-icon {
+            color: #16a34a;
+            margin-right: 0.5rem;
+            font-weight: bold;
+        }
+
+        .why-addverb {
+            margin-top: 3rem;
+        }
+
+        .why-addverb-v1 {
+            background: linear-gradient(135deg, #1f2937, #374151);
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .why-addverb-v1::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(220, 38, 38, 0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .why-addverb-v1 h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .why-addverb-v1 p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .why-addverb-v2 {
+            background: white;
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            border: 1px solid #fee2e2;
+        }
+
+        .why-addverb-v2 h2 {
+            font-size: 2.5rem;
+            color: #dc2626;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .advantages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .advantage-card {
+            background: linear-gradient(145deg, #fef2f2, #fee2e2);
+            padding: 2rem;
+            border-radius: 16px;
+            text-align: center;
+            border-left: 4px solid #dc2626;
+            transition: transform 0.3s ease;
+        }
+
+        .advantage-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .advantage-card h3 {
+            color: #dc2626;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .why-addverb-v3 {
+            background: linear-gradient(135deg, #fee2e2, #fef2f2, #fee2e2);
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .why-addverb-v3::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #dc2626, #ef4444, #dc2626);
+            background-size: 200% 100%;
+            animation: gradientMove 3s ease-in-out infinite;
+        }
+
+        @keyframes gradientMove {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .why-addverb-v3 h2 {
+            font-size: 2.5rem;
+            color: #dc2626;
+            text-align: center;
+            margin-bottom: 2rem;
+            text-shadow: 0 2px 4px rgba(220, 38, 38, 0.1);
+        }
+
+        .stats-container {
+            display: flex;
+            justify-content: space-around;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            min-width: 150px;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #dc2626;
+            display: block;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        .version-selector {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .version-btn {
+            padding: 0.75rem 1.5rem;
+            border: 2px solid #dc2626;
+            background: white;
+            color: #dc2626;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .version-btn.active {
+            background: #dc2626;
+            color: white;
+        }
+
+        .version-btn:hover:not(.active) {
+            background: #fee2e2;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .robot-showcase {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .vs-divider {
+                transform: rotate(90deg);
+            }
+
+            .page-title h1 {
+                font-size: 2rem;
+            }
+
+            .main-container {
+                padding: 1rem;
+            }
+
+            .stats-container {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">ADDVERB</div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <div class="page-title">
+            <h1>Comparison Tool</h1>
+            <p>Compare robots in India - Specifications, Reviews and Ratings</p>
+        </div>
+
+                    <div class="category-selector">
+            <div class="category-label">Select Category:</div>
+            <div class="category-buttons">
+                <button class="category-btn active">Autonomous Mobile Robots</button>
+                <button class="category-btn">Sorting Robots</button>
+                <button class="category-btn">4 Way Pallet Shuttle</button>
+                <button class="category-btn">ASRS Crane</button>
+                <button class="category-btn">Carton Shuttle</button>
+            </div>
+        </div>
+
+        <div class="comparison-section">
+            <div class="add-robot-section">
+                <button class="add-robot-btn" onclick="addRobot()">
+                    <span>+</span> Add a robot
+                </button>
+            </div>
+
+            <div class="robot-showcase">
+                <div class="robot-card addverb">
+                    <div class="robot-image">
+                        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgdmlld0JveD0iMCAwIDQwMCAzMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxkZWZzPgo8bGluZWFyR3JhZGllbnQgaWQ9InJvYm90R3JhZGllbnQiIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgo8c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojNjM2NjZmO3N0b3Atb3BhY2l0eToxIiAvPgo8c3RvcCBvZmZzZXQ9IjUwJSIgc3R5bGU9InN0b3AtY29sb3I6IzllYTNhZjtzdG9wLW9wYWNpdHk6MSIgLz4KPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdHlsZT0ic3RvcC1jb2xvcjojZGMyNjI2O3N0b3Atb3BhY2l0eToxIiAvPgo8L2xpbmVhckdyYWRpZW50Pgo8L2RlZnM+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iMzAwIiBmaWxsPSIjZjhmOWZhIi8+CjwhLS0gUm9ib3QgQmFzZSAtLT4KPHJlY3QgeD0iNTAiIHk9IjE4MCIgd2lkdGg9IjMwMCIgaGVpZ2h0PSI4MCIgcng9IjE1IiBmaWxsPSJ1cmwoI3JvYm90R3JhZGllbnQpIiBzdHJva2U9IiMzNzQxNTEiIHN0cm9rZS13aWR0aD0iMyIvPgo8IS0tIFJvYm90IFRvcCBQbGF0Zm9ybSAtLT4KPHJlY3QgeD0iNzAiIHk9IjEyMCIgd2lkdGg9IjI2MCIgaGVpZ2h0PSI4MCIgcng9IjEyIiBmaWxsPSIjOWVhM2FmIiBzdHJva2U9IiMzNzQxNTEiIHN0cm9rZS13aWR0aD0iMiIvPgo8IS0tIFNlbnNvcnMgLS0+CjxjaXJjbGUgY3g9IjEyMCIgY3k9IjE0NSIgcj0iOCIgZmlsbD0iIzE2YTM0YSIvPgo8Y2lyY2xlIGN4PSIyMDAiIGN5PSIxNDUiIHI9IjgiIGZpbGw9IiMxNmEzNGEiLz4KPGNpcmNsZSBjeD0iMjgwIiBjeT0iMTQ1IiByPSI4IiBmaWxsPSIjMTZhMzRhIi8+CjwhLS0gQWRkdmVyYiBCcmFuZGluZyAtLT4KPHR4dCB4PSIyMDAiIHk9IjE3MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0id2hpdGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyNCIgZm9udC13ZWlnaHQ9ImJvbGQiPkFERFZFUkI8L3R4dD4KPHR4dCB4PSIyMDAiIHk9IjE5NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzM3NDE1MSIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE0IiBmb250LXdlaWdodD0iYm9sZCI+RFlOQU1PIDE1MDA8L3R4dD4KPCEtLSBXaGVlbHMgLS0+CjxjaXJjbGUgY3g9IjEwMCIgY3k9IjI0NSIgcj0iMjAiIGZpbGw9IiMzNzQxNTEiIHN0cm9rZT0iIzExMTgyNyIgc3Ryb2tlLXdpZHRoPSIzIi8+CjxjaXJjbGUgY3g9IjMwMCIgY3k9IjI0NSIgcj0iMjAiIGZpbGw9IiMzNzQxNTEiIHN0cm9rZT0iIzExMTgyNyIgc3Ryb2tlLXdpZHRoPSIzIi8+CjxjaXJjbGUgY3g9IjIwMCIgY3k9IjI0NSIgcj0iMTUiIGZpbGw9IiMzNzQxNTEiIHN0cm9rZT0iIzExMTgyNyIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxjaXJjbGUgY3g9IjE1MCIgY3k9IjI0NSIgcj0iMTUiIGZpbGw9IiMzNzQxNTEiIHN0cm9rZT0iIzExMTgyNyIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxjaXJjbGUgY3g9IjI1MCIgY3k9IjI0NSIgcj0iMTUiIGZpbGw9IiMzNzQxNTEiIHN0cm9rZT0iIzExMTgyNyIgc3Ryb2tlLXdpZHRoPSIyIi8+CjwvZz4KPC9zdmc+" alt="Addverb Dynamo Robot" />
+                    </div>
+                    <div class="robot-name">Addverb Dynamo</div>
+                </div>
+                <div class="vs-divider">VS</div>
+                <div class="robot-card">
+                    <div class="robot-image">
+                        <img id="competitor-image" src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=400&h=300&fit=crop&crop=center" alt="Competitor Robot" />
+                    </div>
+                    <div class="robot-name" id="competitor-name">MiR Mobile Robot</div>
+                </div>
+            </div>
+
+            <div class="competitor-suggestions">
+                <div class="suggestions-label">Popular Comparisons:</div>
+                <div class="suggestion-buttons">
+                    <button class="suggestion-btn selected" onclick="selectCompetitor('MiR', this)">MiR</button>
+                    <button class="suggestion-btn" onclick="selectCompetitor('Otto', this)">Otto</button>
+                    <button class="suggestion-btn" onclick="selectCompetitor('Omron', this)">Omron</button>
+                    <button class="suggestion-btn" onclick="selectCompetitor('Hi-Tech', this)">Hi-Tech</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="comparison-table">
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Parameters</th>
+                            <th class="addverb-header">Dynamo (Addverb)</th>
+                            <th id="competitor-header">MiR</th>
+                        </tr>
+                    </thead>
+                    <tbody id="comparison-tbody">
+                        <!-- Table content will be populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="why-addverb">
+            <div class="version-selector">
+                <button class="version-btn active" onclick="showVersion('v1', this)">Version 1</button>
+                <button class="version-btn" onclick="showVersion('v2', this)">Version 2</button>
+                <button class="version-btn" onclick="showVersion('v3', this)">Version 3</button>
+            </div>
+
+            <div id="why-v1" class="why-addverb-v1">
+                <h2>Why Choose Addverb?</h2>
+                <p>Experience the future of automation with cutting-edge technology, unmatched performance, and industry-leading innovation that sets new standards in robotic solutions.</p>
+            </div>
+
+            <div id="why-v2" class="why-addverb-v2 hidden">
+                <h2>Why Choose Addverb?</h2>
+                <div class="advantages-grid">
+                    <div class="advantage-card">
+                        <h3>🚀 Superior Technology</h3>
+                        <p>3D LiDAR with SLAM, 5G connectivity, and advanced AI for unmatched precision and reliability.</p>
+                    </div>
+                    <div class="advantage-card">
+                        <h3>⚡ Lightning Fast</h3>
+                        <p>24-minute charging (0-80%) and optimized performance for maximum operational efficiency.</p>
+                    </div>
+                    <div class="advantage-card">
+                        <h3>🔧 Versatile Solutions</h3>
+                        <p>Multiple payload options and extensive attachment types for diverse industrial applications.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="why-v3" class="why-addverb-v3 hidden">
+                <h2>Why Choose Addverb?</h2>
+                <div class="stats-container">
+                    <div class="stat-item">
+                        <span class="stat-number">3X</span>
+                        <div class="stat-label">Faster Charging</div>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">6+</span>
+                        <div class="stat-label">Payload Variants</div>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">5G</span>
+                        <div class="stat-label">Ready Technology</div>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">100%</span>
+                        <div class="stat-label">Indian Innovation</div>
+                    </div>
+                </div>
+                <p style="text-align: center; font-size: 1.1rem; color: #666; margin-top: 2rem;">Leading the revolution in autonomous mobile robotics with unparalleled technology and innovation.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const competitorData = {
+            'MiR': {
+                image: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?w=400&h=300&fit=crop&crop=center',
+                data: {
+                    'Payload (in Kg)': '250, 600, 1350',
+                    'Navigation Type': 'Natural navigation',
+                    '3D LiDAR': 'No',
+                    'Maximum Speed (m/s)': 'Upto 2 m/s',
+                    'Certifications': 'US, EU',
+                    'Multiple/Type of Attachments': 'Lifters, Conveyors, Load plates',
+                    'Sensors Configuration': 'microScan3 - 2X',
+                    'Battery': 'Li-NMC',
+                    'Charging Time (Auto)': '46 min (10 to 90%)',
+                    '5G': 'No',
+                    'WiFi': 'Wi-Fi 3 → Wi-Fi 5'
+                }
+            },
+            'Otto': {
+                image: 'https://images.unsplash.com/photo-1561557944-6e7860d1a7eb?w=400&h=300&fit=crop&crop=center',
+                data: {
+                    'Payload (in Kg)': '100, 600, 1200, 1500',
+                    'Navigation Type': 'Natural navigation',
+                    '3D LiDAR': 'No',
+                    'Maximum Speed (m/s)': '2 m/s',
+                    'Certifications': 'US, EU, Canada',
+                    'Multiple/Type of Attachments': 'Lifters, Conveyers, Load plates',
+                    'Sensors Configuration': 'Microscan3 - 2X',
+                    'Battery': 'LiFePO4',
+                    'Charging Time (Auto)': '60 minutes (10% to 90%)',
+                    '5G': 'No',
+                    'WiFi': 'Wi-Fi 1 → Wi-Fi 6'
+                }
+            },
+            'Omron': {
+                image: 'https://images.unsplash.com/photo-1563207153-f403bf289096?w=400&h=300&fit=crop&crop=center',
+                data: {
+                    'Payload (in Kg)': '650, 900',
+                    'Navigation Type': 'Natural navigation',
+                    '3D LiDAR': 'No',
+                    'Maximum Speed (m/s)': '2.2 m/s',
+                    'Certifications': 'US, EU, Canada',
+                    'Multiple/Type of Attachments': 'Lifters, Conveyers, Load plates',
+                    'Sensors Configuration': 'Safety Laser Scanners- 2X',
+                    'Battery': 'LiFePO4',
+                    'Charging Time (Auto)': '21 min. (20% to 80% charge)',
+                    '5G': 'No',
+                    'WiFi': 'Wi-Fi 1 → Wi-Fi 3'
+                }
+            },
+            'Hi-Tech': {
+                image: 'https://images.unsplash.com/photo-1606041008023-472dfb5e530f?w=400&h=300&fit=crop&crop=center',
+                data: {
+                    'Payload (in Kg)': '100, 500, 1500',
+                    'Navigation Type': 'Natural navigation',
+                    '3D LiDAR': '3D LiDAR',
+                    'Maximum Speed (m/s)': '2 m/s',
+                    'Certifications': 'US, EU',
+                    'Multiple/Type of Attachments': 'Conveyors, Lifters, Pick Assist, Tug/Tunnel',
+                    'Sensors Configuration': 'Area Laser scanner',
+                    'Battery': 'LiFePO4',
+                    'Charging Time (Auto)': 'Up to 4.5 Hours',
+                    '5G': 'No',
+                    'WiFi': 'Wi-Fi 1 → Wi-Fi 5'
+                }
+            }
+        };
+
+        const addverbData = {
+            'Payload (in Kg)': '100, 200, 500, 1000, 1500, 2500',
+            'Navigation Type': 'Natural navigation',
+            '3D LiDAR': '3D LiDAR with SLAM',
+            'Maximum Speed (m/s)': 'Upto 2 m/s',
+            'Certifications': 'US, EU, Canada',
+            'Multiple/Type of Attachments': 'Lifter, Conveyors, Platform, Trolley, tunnel/tugger, Pick Assists',
+            'Sensors Configuration': 'NanoScan3 - 2X',
+            'Battery': 'LiFePO4/LTO',
+            'Charging Time (Auto)': '24 mins (0-80 %)/8 mins (20-80%)',
+            '5G': '5G enabled',
+            'WiFi': 'Wi-Fi 1 → Wi-Fi 6'
+        };
+
+        function updateTable(competitor) {
+            const tbody = document.getElementById('comparison-tbody');
+            tbody.innerHTML = '';
+            
+            Object.keys(addverbData).forEach(param => {
+                const row = document.createElement('tr');
+                
+                const addverbValue = addverbData[param];
+                const competitorValue = competitorData[competitor].data[param];
+                
+                // Check if Addverb has advantage
+                let hasAdvantage = false;
+                let advantageIcon = '';
+                
+                if (param === 'Payload (in Kg)') {
+                    hasAdvantage = addverbValue.split(',').length > competitorValue.split(',').length;
+                } else if (param === '3D LiDAR') {
+                    hasAdvantage = addverbValue.includes('SLAM') && !competitorValue.includes('SLAM');
+                } else if (param === '5G') {
+                    hasAdvantage = addverbValue.includes('enabled') && competitorValue === 'No';
+                } else if (param === 'Charging Time (Auto)') {
+                    hasAdvantage = addverbValue.includes('24 mins') || addverbValue.includes('8 mins');
+                }
+                
+                if (hasAdvantage) {
+                    advantageIcon = '<span class="advantage-icon">✓</span>';
+                }
+                
+                row.innerHTML = `
+                    <td><strong>${param}</strong></td>
+                    <td class="addverb-cell">${advantageIcon}${addverbValue}</td>
+                    <td>${competitorValue}</td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function selectCompetitor(competitor, button) {
+            // Update selected button
+            document.querySelectorAll('.suggestion-btn').forEach(btn => btn.classList.remove('selected'));
+            button.classList.add('selected');
+            
+            // Update competitor info
+            document.getElementById('competitor-name').textContent = `${competitor} Mobile Robot`;
+            document.getElementById('competitor-image').src = competitorData[competitor].image;
+            document.getElementById('competitor-header').textContent = competitor;
+            
+            // Update table
+            updateTable(competitor);
+        }
+
+        function showVersion(version, button) {
+            // Update active button
+            document.querySelectorAll('.version-btn').forEach(btn => btn.classList.remove('active'));
+            button.classList.add('active');
+            
+            // Hide all versions
+            document.querySelectorAll('[id^="why-v"]').forEach(div => div.classList.add('hidden'));
+            
+            // Show selected version
+            document.getElementById(`why-${version}`).classList.remove('hidden');
+        }
+
+        function addRobot() {
+            alert('Add Robot functionality - This would open a modal to select additional robots for comparison');
+        }
+
+        // Initialize table with MiR data
+        updateTable('MiR');
+
+        // Category switching functionality
+        document.querySelectorAll('.category-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                console.log(`Switched to category: ${this.textContent}`);
+            });
+        });
+    </script>
+</body>
+</html>
